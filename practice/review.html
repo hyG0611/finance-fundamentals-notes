@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>金融学基础 · 35 题自测</title>
+<style>
+:root{--ink:#142f39;--jade:#00695e;--mist:#e1f1eb;--dim:#46636c;--line:#cddcd8;--paper:#fffefa;--bad:#9c381d}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f2;color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:790px;margin:0 auto;padding:26px 16px}
+header{background:#12363e;color:#fffefa;padding:24px 26px;border-radius:19px}
+header p{margin:0;font-size:.9rem;color:#c8e9df}
+h1{font:700 clamp(25px,5vw,34px)/1.4 Georgia,"SimSun",serif;margin:6px 0 10px}
+#status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+progress{width:100%;accent-color:#7bddbc;height:12px;display:block;margin-top:10px}
+nav,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button,label{font:inherit;color:var(--ink);cursor:pointer;background:var(--paper);border:1px solid var(--line);padding:9px 16px;border-radius:11px}
+button{font-size:.94rem;font-weight:600;min-height:44px}
+nav button{flex:1;padding:7px 4px;white-space:nowrap}
+button[aria-pressed=true],.primary{background:var(--jade);border-color:var(--jade);color:white}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,label:focus-within,textarea:focus-visible{outline:3px solid #d89b30;outline-offset:2px}
+article{border-radius:18px;border:1px solid var(--line);background:var(--paper);padding:clamp(15px,4vw,28px)}
+#tag{color:var(--jade);font-size:.9rem;font-weight:700;letter-spacing:.05em}
+h2{font-size:1.15rem;line-height:1.7;margin:12px 0 18px}
+label{display:flex;gap:10px;align-items:baseline;margin:9px 0}
+label:has(input:checked){color:#004f46;background:var(--mist);border-color:var(--jade)}
+input{accent-color:var(--jade);width:16px;height:16px;flex-shrink:0}
+textarea{width:100%;resize:vertical;min-height:130px;font:inherit;border:1px solid var(--line);padding:10px;border-radius:10px}
+#feedback:not(:empty){background:var(--mist);padding:14px 18px;border-radius:10px;margin-top:14px}
+#feedback.bad:not(:empty){background:#fcebe1;color:#7d2f1a}
+p,ol{margin:8px 0}ol{padding-left:20px}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+#grid button{padding:0;min-height:37px;font-size:.85rem}
+#grid .yes{color:var(--jade);background:var(--mist)}
+#grid .no{color:var(--bad);background:#fcebe1}
+#grid [aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+footer,.hint{font-size:.86rem;color:var(--dim)}
+#next{margin-left:auto}
+@media(max-width:560px){main{padding:12px}header{padding:18px}#grid{grid-template-columns:repeat(7,1fr)}.actions button{padding:8px 11px}nav button{font-size:.84rem}h2{font-size:1.06rem}}
+</style></head><body><main>
+<header><p>金融学基础　/　离线自测</p><h1>先列式，再核对。</h1>
+<div id="status" aria-live="polite"></div><progress id="bar" max="35" value="0" aria-label="已核对题数"></progress></header>
+<nav id="groups" aria-label="切换题型"></nav>
+<article><div id="tag"></div><h2 id="stem" tabindex="-1"></h2><div id="inputs"></div>
+<div class="actions"><button id="prev">上一题</button><button id="check" class="primary">核对答案</button><button id="next">下一题</button></div>
+<div id="feedback" aria-live="polite"></div></article>
+<div class="actions"><button id="wrong">重练错题</button><button id="reset">清空本次作答</button></div>
+<p class="hint">点题号跳转。✓ 答对　× 答错　· 已填未核对　○ 已看计算解析</p>
+<div id="grid" aria-label="题号导航"></div>
+<footer><p>判断每题 1 分，单选和多选每题 2 分。多选须全部选对。计算题每题 10 分，按步骤自评。重练时按最近一次结果统计。</p><p>无需联网，作答只保留在本页，刷新或关闭即清空。</p></footer>
+<noscript>请启用 JavaScript，或直接打开同目录下的 questions.md 和 solutions.md。</noscript>
+</main><script>
+"use strict";
+const bank=[["一笔赊销已确认收入，即使当期还未收到货款，也可能增加当期利润。",[],"A","收入确认和收款可以发生在不同期间。应收账款增加时，经营现金流可能低于净利润。"],["在二级市场从其他投资者手中买股票，购股款通常直接进入发行公司的账户。",[],"B","二级市场的款项通常付给原持有人。发行新股筹资发生在一级市场。"],["利率为正、每笔金额为正且期数相同时，把普通年金的各笔收款提前一期，现值会提高。",[],"A","各项少折现一期，所以现值统一乘以 1+i。"],["有效年利率就是剔除通货膨胀后的实际利率。",[],"B","有效年利率反映复利频率。实际利率需另外调整物价变化。"],["评估新项目时，过去已经支付且无法收回的调研费应再次作为今天的现金流出。",[],"B","这笔费用无论立项与否都已发生，属于沉没成本。"],["某固定票息债券在付息日刚付完利息。若市场到期收益率高于票面利率，其他条件相同，债券应折价交易。",[],"A","票息给得少，买方要以较低价格取得较高的要求收益率。"],["只要提高利润留存率，股票价值就一定提高。",[],"B","新增投资回报低于必要收益率时，多留存可能损害价值。"],["两项收益率的相关系数为零，就能断言它们独立。",[],"B","相关系数只衡量线性关联，仍可能存在非线性依赖。"],["若各公司特有风险相互独立且方差相同并为正，增加等权持有的公司数，可以降低组合中特有风险的方差。",[],"A","各项特有风险方差相同且彼此独立时，等权组合中特有风险方差降至单项的 1/n。"],["二叉树中的风险中性上涨概率必须等于真实上涨概率。",[],"B","风险中性权重来自无套利复制，作用是定价。"],["某年投资名义收益率为 8%，通胀率为 3%。实际收益率约为多少？",["3.00%","4.85%","5.00%","11.00%"],"B","1.08/1.03−1≈4.85%。直接相减得到的 5% 是近似值。"],["贷款按月复利，名义年利率为 12%。有效年利率约为多少？",["1.00%","12.00%","12.68%","14.40%"],"C","月利率为 1%，一年实际累积 (1.01)¹²−1≈12.68%。"],["某企业年初存货 40 万元，年末 60 万元，年营业成本 300 万元，年收入 500 万元。存货周转率是多少？",["5 次","6 次","7.5 次","10 次"],"B","平均存货为 50 万元。营业成本除以平均存货为 300/50=6 次。"],["年利率 5%，从今天起每年年初存 1,000 元，共存两次。第二年末合计多少元？",["2,000","2,050","2,100","2,152.50"],"D","两笔分别计息两年和一年。1,000×1.05²+1,000×1.05=2,152.50。"],["设备年折旧 20 万元，企业有足够应税利润，所得税率 25%。折旧每年节省多少所得税？",["5 万元","15 万元","20 万元","25 万元"],"A","折旧税盾为 20×25%=5 万元。"],["一只零息债券两年后兑付 121 元，每年有效收益率为 10%。现在值多少元？",["90","99","100","110"],"C","121/1.1²=100。零息债中途没有票息。"],["刚支付每股股利 2 元，以后永续增长 5%，必要收益率为 12%。除息后股价为多少元？",["16.67","28.57","29.40","30.00"],"D","下一期股利为 2×1.05=2.10 元。用 2.10/(0.12−0.05)=30 元。"],["无风险利率为 3%，市场风险溢价为 6%，某股票 β 为 1.2。按 CAPM 算出的必要收益率是多少？",["6.60%","7.20%","10.20%","13.80%"],"C","3%+1.2×6%=10.2%。给定的是溢价，已扣过无风险利率。"],["工厂三个月后必须采购一批原料，担心价格上涨。数量和期限都能够匹配时，哪种期货操作能对冲该风险？",["买入原料期货","卖出原料期货","同时等量买入卖出同一期货","不持有任何头寸"],"A","原料涨价时，多头期货盈利，可以抵消增加的采购成本。"],["买入一份执行价 50 元的看跌期权，权利金 3 元。到期标的价 42 元，忽略资金时间价值。买方净利润为多少元？",["−3","5","8","11"],"B","到期价值为 50−42=8 元，再扣权利金得到净利润 5 元。"],["下列哪些活动体现了金融体系的基本功能？",["把工作期收入转到退休期使用","通过保险分担损失","通过支付系统结算交易","保证每个投资者都获得正收益"],"ABC","前三项依次对应跨期配置、风险管理和清算支付。金融体系无法保证每笔投资盈利。"],["哪些项目是特定时点的存量？",["年末应收账款","本年营业收入","年末流动负债","本年经营现金净流量"],"AC","年末余额是时点数。收入和现金流量反映一段期间。"],["评估一个独立项目的增量现金流，哪些通常应计入？",["项目占用自有厂房放弃的租金","已支付且与决策无关的调研费","项目新增的营运资本投入","期末出售设备的税后收入"],"ACD","放弃租金属于机会成本。营运资本投入占用资金，处置收入带来现金。已发生且无法收回的调研费排除。"],["关于等额本息贷款，贷款利率固定为正、按期足额还款、无手续费，哪些说法正确？",["每期还款总额保持不变","每期利息通常逐渐减少","每期归还的本金完全相同","还款后余额等于剩余还款按贷款利率折现到当时的价值"],"ABD","总还款额固定，余额逐渐减少，利息下降而本金部分上升。"],["关于净现值和内部收益率，哪些说法正确？",["净现值用金额表示","内部收益率使净现值为零","现金流多次变号时可能有多个内部收益率","互斥项目永远按内部收益率高低选择"],"ABC","规模和时点差异可能使两种规则排序不同。可比的互斥方案应比较净现值。"],["某企业有一只正常付息、到期还本的固定票息债券。哪些说法正确？",["票息由面值和票面利率决定","市场利率提高时约定票息自动增加","最后一期通常同时收到本金和票息","其他条件不变时，要求收益率下降会提高债券现值"],"ACD","市场收益率改变折现因子，合同约定的固定票息保持不变。"],["哪些信息属于半强式有效市场假说所涵盖的信息？",["历史成交量","已公开的财务报告","尚未披露的保密收购计划","已经发布的行业统计数据"],"ABD","半强式涵盖所有公开信息，包括历史交易数据。保密计划不在其范围内。"],["关于两项风险资产的组合，哪些说法正确？",["期望收益率为个别期望收益率的加权平均","方差通常要计入协方差项","两项资产完全正相关时等权组合必然无风险","两项均为正权重且波动率固定时，降低相关系数能降低组合方差"],"ABD","交叉项为 2w₁w₂ρσ₁σ₂。两资产完全正相关、均为正权重且各自风险为正时，风险不会相互抵消。"],["关于 CAPM 与绩效衡量，哪些说法正确？",["β 衡量对市场收益变动的敏感度","夏普比率用标准差衡量总风险","资本市场线横轴为 β","证券市场线按 β 解释必要收益率"],"ABD","资本市场线横轴为标准差，证券市场线横轴为 β。"],["关于欧式看涨期权，哪些说法正确？假定标的价格非负，忽略资金时间价值。",["买方可以放弃行权","买方最大净损失为权利金","期末实值就一定有正的净利润","买方到期价值不会为负"],"ABD","到期行权价值最低为零。若正差价小于已付权利金，买方仍有净损失。"],["报表取数","某企业全年按 360 天计算，金额均为万元。全年营业收入 1,500，赊销净额 1,200，营业成本 900，净利润 135。应收账款年初 110、年末 190，存货年初 140、年末 160。求销售净利率、应收账款周转率及平均收账期、存货周转率及存货周转天数。",["销售净利率 = 135/1,500 = 9%。","平均应收账款 = (110+190)/2 = 150 万元。应收账款周转率 = 1,200/150 = 8 次/年，平均收账期 = 360/8 = 45 天。","平均存货 = (140+160)/2 = 150 万元。存货周转率 = 900/150 = 6 次/年，存货周转天数 = 360/6 = 60 天。","两项平均余额恰好相同，分子不同。把营业收入、赊销和成本分别标记出来就能避免混用。"],"净利率 2 分，两项周转率各 2 分，两项天数各 2 分。"],["储蓄与遗产","某家庭现在有 12 万元。未来 15 年每年末收入 16 万元，随后 10 年没有收入。每年末消费额保持不变，第 25 年末消费后预留遗产 20 万元。年利率 5%。求人力资本、年消费和工作期间每年从收入中存下的金额。",["时间轴为今天持有 12，第 1 至 15 年末领工资，第 1 至 25 年末消费，第 25 年末另留 20，单位均为万元。","记 a(n) = [1−1.05^(−n)]/0.05。人力资本 H = 16×a(15) ≈ 166.07 万元。初始资产单列。","遗产现值 = 20/1.05^25 ≈ 5.91 万元。按现值平衡，C×a(25) + 20/1.05^25 = 12 + H。","每年消费 C = [12+16×a(15)−20/1.05^25]/a(25) ≈ 12.22 万元。每年工资储蓄 S = 16−C ≈ 3.78 万元。"],"工资现值 2 分，遗产折现 2 分，预算等式及消费 4 分，储蓄 2 分。"],["分段现金流","某独立项目现在投入 90 万元。第 1、2 年末各净流入 20 万元，第 3 年末净流入 22 万元，从第 4 年起每年比上年增长 4%，最后一笔在第 6 年末。折现率 8%。求净现值并作决策。",["第 0 至 6 年净现金流依次为 −90、20、20、22、22.88、23.7952、24.747008 万元。","前两笔现值 = 20×[1−1.08^(−2)]/0.08 ≈ 35.67 万元。","增长段共 4 笔，首笔在第 3 年末。第 2 年末的价值 = 22/(0.08−0.04)×[1−(1.04/1.08)^4] ≈ 77.07 万元。再除以 1.08²，今天约值 66.07 万元。","NPV ≈ −90+35.67+66.07 = 11.74 万元。净现值为正，按题设接受。逐年折现同样可得 11.74 万元。"],"时点与笔数 2 分，等额段 2 分，增长段 2 分，折回今天 2 分，净现值与结论 2 分。"],["两资产配置","资产 A、B 的收益率标准差为 30%、20%，协方差为 0.01。资金只投入 A、B，禁止卖空。求最小方差组合的两项投资比例及组合标准差。若合计资金为 11 万元，如何分配？",["令 A 的权重为 w。两项方差分别为 0.09、0.04，协方差 c=0.01 已给出。","组合方差 V = 0.09w² + 0.04(1−w)² + 2×0.01w(1−w) = 0.11w²−0.06w+0.04。","令 0.22w−0.06=0，得到 A 的权重 3/11 ≈ 27.27%，B 的权重 8/11 ≈ 72.73%。均满足限制。","最小方差约 0.031818，开平方得标准差约 17.84%。11 万元分配为 A 投 3 万元、B 投 8 万元。"],"方差式 3 分，权重 3 分，标准差 2 分，金额 2 分。"],["一期欧式看涨期权","无股利股票现价 80 元，一期后股价可能为 104 元或 64 元。无风险利率每期 4%，执行价 84 元。按一股计，求两种到期价值、风险中性上涨概率、今天的期权价格与复制所需股票数量。",["上涨时价值为 max(104−84,0)=20 元，下跌时价值为 max(64−84,0)=0 元。","64 \u003c 80×1.04 \u003c 104。风险中性上涨概率 q = (80×1.04−64)/(104−64) = 0.48。","期权现价 = [0.48×20+0.52×0]/1.04 ≈ 9.23 元。9.60 元是尚未折现的加权价值。","复制持股数 Δ = (20−0)/(104−64) = 0.5 股。今天借入 32/1.04 元并买半股，净支出 40−32/1.04 ≈ 9.23 元。"],"两端价值 2 分，定价权重 3 分，折现价格 3 分，复制股数 2 分。"]];
+const by=id=>document.getElementById(id);
+const make=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el};
+const groupNames=['判断','单选','多选','计算'];
+const state=bank.map(()=>({input:'',marked:null}));
+let pos=0;
+const weight=i=>i<10?1:2;
+const letter='ABCD';
+function jump(i){pos=(i+bank.length)%bank.length;render();by('stem').focus({preventScroll:true});by('groups').scrollIntoView({block:'nearest'})}
+function update(){
+ let n=0,score=0,seen=0,miss=0;
+ by('grid').replaceChildren();
+ state.forEach((row,i)=>{
+ const checked=row.marked!==null;
+ if(checked){if(i<30){n++;if(row.marked)score+=weight(i);else miss++}else seen++}
+ const mark=checked?(i>=30?'○':row.marked?'✓':'×'):row.input?'·':'';
+ const b=make('button',String(i+1)+mark);b.className=checked&&i<30?(row.marked?'yes':'no'):'';
+ b.setAttribute('aria-current',String(i===pos));b.onclick=()=>jump(i);by('grid').append(b)
+ });
+ by('status').replaceChildren(make('span','客观题 '+n+'/30　得分 '+score+'/50'),make('span','计算核对 '+seen+'/5'));
+ by('bar').value=n+seen;by('wrong').disabled=!miss;by('wrong').textContent='重练错题（'+miss+'）'
+}
+function render(){
+ const [name,opt,key,why]=bank[pos],row=state[pos],part=Math.floor(pos/10),calc=pos>=30,checked=row.marked!==null;
+ by('groups').replaceChildren();
+ groupNames.forEach((v,i)=>{const b=make('button',v+' '+(i===3?5:10));b.onclick=()=>jump(i*10);b.setAttribute('aria-pressed',String(i===part));by('groups').append(b)});
+ by('tag').textContent='第 '+(pos+1)+' / 35 题　'+(calc?name:groupNames[part]+'题 · '+weight(pos)+' 分');
+ by('stem').textContent=calc?opt:name;
+ const inputs=by('inputs'),fb=by('feedback'),btn=by('check');inputs.replaceChildren();fb.replaceChildren();fb.className='';
+ by('next').textContent=pos===34?'回到首题':'下一题';
+ btn.textContent=checked?'重新作答':calc?'查看步骤':'核对答案';btn.disabled=!calc&&!row.input;
+ if(calc){
+ const box=make('textarea','');box.placeholder='先写出公式和计算过程，可用普通字符。';box.setAttribute('aria-label','计算草稿');box.value=row.input;box.oninput=()=>{row.input=box.value;update()};inputs.append(box);
+ if(checked){const list=make('ol','');key.forEach(line=>list.append(make('li',line)));fb.append(make('strong','参考步骤'),list,make('p',why))}
+ }else{
+ const choices=opt.length?opt:['正确','错误'];
+ choices.forEach((v,j)=>{const label=make('label',''),box=make('input','');box.type=part===2?'checkbox':'radio';box.name='answer';box.value=letter[j];box.checked=row.input.includes(letter[j]);box.disabled=checked;
+ box.onchange=()=>{row.input=Array.from(inputs.querySelectorAll('input:checked'),e=>e.value).join('');btn.disabled=!row.input;update()};
+ label.append(box,make('span',(part===0?'':letter[j]+'　')+v));inputs.append(label)});
+ if(checked){fb.className=row.marked?'':'bad';fb.append(make('strong',(row.marked?'答对了。':'再想想。')+'参考答案为 '+(part===0?choices[letter.indexOf(key)]:key)),make('p',why))}
+ }
+ btn.onclick=()=>{if(checked){row.input='';row.marked=null}else{row.marked=calc||row.input===key}render()};update()
+}
+by('next').onclick=()=>jump(pos+1);by('prev').onclick=()=>jump(pos-1);
+by('wrong').onclick=()=>{const target=state.findIndex(row=>row.marked===false);if(target<0)return;state[target]={input:'',marked:null};jump(target)};
+by('reset').onclick=()=>{if(confirm('清空本页的全部答案和计算草稿？')){state.forEach(row=>{row.input='';row.marked=null});jump(0)}};
+render();
+</script></body></html>

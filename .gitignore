@@ -1,0 +1,14 @@
+# 本地草稿、批注与编辑器文件
+private/
+drafts/
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+*.log
+.env
+.env.*
+*.tmp
+__pycache__/
