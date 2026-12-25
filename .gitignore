@@ -12,3 +12,12 @@ Thumbs.db
 .env.*
 *.tmp
 __pycache__/
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+*.zip
+*.rar
+*.log
+*.tmp
